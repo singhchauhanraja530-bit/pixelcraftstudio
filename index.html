@@ -1,0 +1,130 @@
+import { motion } from 'framer-motion';
+import { ArrowRight, Play } from 'lucide-react';
+import { brand } from '../data/content';
+
+export default function Hero() {
+  return (
+    <section id="home" className="relative min-h-screen overflow-hidden pt-28">
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover opacity-40"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07070f]/40 via-[#07070f]/75 to-[#07070f]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.22),transparent_40%),radial-gradient(circle_at_80%_10%,rgba(34,211,238,0.16),transparent_35%),radial-gradient(circle_at_50%_80%,rgba(99,102,241,0.12),transparent_40%)]" />
+      </div>
+
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute left-[12%] top-[28%] h-40 w-40 rounded-full bg-violet-500/20 blur-3xl"
+        animate={{ y: [0, -24, 0], x: [0, 12, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute right-[10%] top-[36%] h-48 w-48 rounded-full bg-cyan-400/15 blur-3xl"
+        animate={{ y: [0, 20, 0], x: [0, -16, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute bottom-[18%] left-[40%] h-28 w-28 rotate-12 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md"
+        animate={{ y: [0, -18, 0], rotate: [12, 20, 12] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      <div className="container-max relative z-10 px-4 pb-24 md:px-8">
+        <div className="mx-auto max-w-5xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300 backdrop-blur-md md:text-sm"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+            </span>
+            Premium Digital Agency · Lucknow
+          </motion.div>
+
+          <motion.h1
+            className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl"
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.08 } },
+            }}
+          >
+            {'We Build Websites That Turn Visitors Into Customers.'
+              .split(' ')
+              .map((word, i) => (
+                <motion.span
+                  key={`${word}-${i}`}
+                  className="mr-[0.28em] inline-block"
+                  variants={{
+                    hidden: { opacity: 0, y: 28, filter: 'blur(8px)' },
+                    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+                  }}
+                >
+                  {i > 4 ? <span className="gradient-text">{word}</span> : word}
+                </motion.span>
+              ))}
+          </motion.h1>
+
+          <motion.p
+            className="section-muted mx-auto mt-7 max-w-3xl text-base leading-relaxed text-slate-300 md:text-lg"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.7 }}
+          >
+            We help businesses establish a powerful online presence through premium web design,
+            branding, AI solutions, 3D visualization, presentations and digital experiences that
+            inspire trust and drive growth.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.7 }}
+          >
+            <a href="#contact" className="btn-primary min-w-[220px]">
+              Book Free Consultation
+              <ArrowRight size={18} />
+            </a>
+            <a href="#portfolio" className="btn-secondary min-w-[200px]">
+              <Play size={16} />
+              View Our Work
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.7 }}
+          >
+            {['Web Design', 'Branding', '3D & AI', 'Presentations'].map((item) => (
+              <div key={item} className="glass rounded-2xl px-3 py-4 text-sm text-slate-300">
+                {item}
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.p
+            className="section-muted mt-10 text-sm text-slate-500"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+          >
+            {brand.tagline}
+          </motion.p>
+        </div>
+      </div>
+    </section>
+  );
+}

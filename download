@@ -1,0 +1,41 @@
+import { motion } from 'framer-motion';
+import * as Icons from 'lucide-react';
+import { whyUs } from '../data/content';
+import SectionHeading from './SectionHeading';
+
+type IconName = keyof typeof Icons;
+
+export default function WhyUs() {
+  return (
+    <section id="why-us" className="section-pad relative">
+      <div className="container-max">
+        <SectionHeading
+          eyebrow="Why Choose Us"
+          title="The PixelCraft difference"
+          subtitle="Eight reasons businesses trust us to elevate their digital presence."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {whyUs.map((item, i) => {
+            const Icon = (Icons[item.icon as IconName] ?? Icons.Star) as Icons.LucideIcon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="card-hover glass rounded-3xl p-6"
+              >
+                <div className="mb-4 inline-flex rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-400/10 p-3 text-cyan-300">
+                  <Icon size={22} />
+                </div>
+                <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                <p className="section-muted mt-2 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
